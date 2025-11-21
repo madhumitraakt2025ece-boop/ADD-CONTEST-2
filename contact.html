@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact – SkillSharePro</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+  <header class="bg-white shadow-md p-6 text-center">
+    <h1 class="text-3xl font-bold">Contact Me</h1>
+  </header>
+
+  <main class="max-w-2xl mx-auto p-6 bg-white rounded shadow mt-10">
+    <form id="contactForm" class="space-y-4">
+      <input type="text" id="name" placeholder="Your Name" class="w-full p-2 border rounded" required />
+      <input type="email" id="email" placeholder="Your Email" class="w-full p-2 border rounded" required />
+      <textarea id="message" placeholder="Your Message" class="w-full p-2 border rounded" required></textarea>
+      <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Send Message</button>
+    </form>
+  </main>
+
+  <footer class="bg-white text-center p-4 shadow-inner mt-10">
+    <p>&copy; 2025 John Doe. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !email || !message) {
+        alert('Please fill in all fields.');
+        return;
+      }
+
+      const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!email.match(emailPattern)) {
+        alert('Please enter a valid email address.');
+        return;
+      }
+
+      window.location.href = "thankyou.html";
+    });
+  </script>
+
+</body>
+</html>
